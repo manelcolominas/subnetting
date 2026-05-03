@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subnet Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface2: #f9fafb;
+      --border: #e2e6ec;
+      --border-strong: #c8d0dc;
+      --text: #1e2530;
+      --text-mid: #5a6478;
+      --text-dim: #9aa3b2;
+      --accent: #1a6ef5;
+      --green: #0a7c45;
+      --green-bg: #eaf6ef;
+      --green-border: #6ecba0;
+      --red: #c0243d;
+      --red-bg: #fdeef1;
+      --red-border: #f2869a;
+      --yellow: #b35f00;
+      --mono: 'JetBrains Mono', monospace;
+      --display: 'Syne', sans-serif;
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--mono);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app-wrapper {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 24px 60px;
+    }
+
+    header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .header-hint {
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+
+    .controls-panel {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .control-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 7px 11px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="text"] { width: 180px; }
+    input[type="number"] { width: 70px; }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(26, 110, 245, 0.12);
+    }
+
+    .btn-group { display: flex; gap: 8px; margin-left: auto; }
+
+    button {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: all 0.13s;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover {
+      background: #1458d0;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(26, 110, 245, 0.25);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-mid);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--surface2); color: var(--text); }
+
+    #legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 0;
+    }
+
+    #legend:not(:empty) {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 16px;
+      margin-bottom: 12px;
+    }
+
+    .legend-title {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-mid);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px 10px 3px 6px;
+    }
+
+    .legend-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .timeline-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .timeline-header {
+      display: grid;
+      grid-template-columns: 68px 1fr 110px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .th-cell {
+      padding: 9px 14px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .th-cell:nth-child(1) { border-right: 1px solid var(--border); }
+    .th-cell:nth-child(3) { border-left: 1px solid var(--border); text-align: center; }
+
+    .timeline-scroll {
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .timeline-scroll::-webkit-scrollbar { width: 5px; }
+    .timeline-scroll::-webkit-scrollbar-track { background: transparent; }
+    .timeline-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+    #out {
+      display: grid;
+      grid-template-columns: 68px 1fr 110px;
+    }
+
+    .level { display: contents; }
+
+    .level-label {
+      grid-column: 1;
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface2);
+    }
+
+    .subnet-nodes-container {
+      grid-column: 2;
+      position: relative;
+      height: 50px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .node {
+      position: absolute;
+      top: 6px;
+      height: 38px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-align: center;
+      overflow: hidden;
+      padding: 2px 3px;
+      box-sizing: border-box;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      transition: filter 0.1s, transform 0.1s;
+      color: var(--text-mid);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      line-height: 1.3;
+      word-break: break-all;
+    }
+
+    .node:nth-child(even) { background: #f0f2f5; }
+
+    .node:hover {
+      filter: brightness(0.96);
+      transform: scaleY(1.05);
+      z-index: 2;
+      border-color: var(--accent);
+    }
+
+    .node.parent {
+      background: var(--green-bg) !important;
+      border-color: var(--green-border) !important;
+      color: var(--green) !important;
+    }
+
+    .node.child {
+      background: var(--red-bg) !important;
+      border-color: var(--red-border) !important;
+      color: var(--red) !important;
+    }
+
+    .host-count-cell {
+      grid-column: 3;
+      padding: 0 10px;
+      border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      background: var(--surface2);
+    }
+
+    .host-num {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--yellow);
+    }
+
+    .host-lbl {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 20px;
+      color: var(--text-dim);
+      gap: 10px;
+    }
+
+    .empty-icon {
+      width: 36px; height: 36px;
+      border: 2px dashed var(--border-strong);
+      border-radius: 8px;
+      opacity: 0.5;
+    }
+
+    .empty-text { font-size: 12px; letter-spacing: 0.04em; }
+
+    footer {
+      margin-top: 20px;
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <header>
+    <div>
+      <div class="logo-tag">Network Tools</div>
+      <h1>Subnet <span>Visualizer</span></h1>
+    </div>
+    <div class="header-hint">CIDR Hierarchy Explorer</div>
+  </header>
+
+  <div class="controls-panel">
+    <div class="control-group">
+      <span class="control-label">Base CIDR</span>
+      <input type="text" id="base" value="192.168.1.0/24" spellcheck="false" />
+    </div>
+    <div class="control-group">
+      <span class="control-label">Depth</span>
+      <input type="number" id="depth" value="3" min="1" max="32" />
+    </div>
+    <div class="btn-group">
+      <button class="btn-secondary" onclick="clearAll()">Clear</button>
+      <button class="btn-primary" onclick="build()">&#9654; Build</button>
+    </div>
+  </div>
+
+  <div id="legend"></div>
+
+  <div class="timeline-wrapper">
+    <div class="timeline-header">
+      <div class="th-cell">Prefix</div>
+      <div class="th-cell">Subnets</div>
+      <div class="th-cell">Hosts</div>
+    </div>
+    <div class="timeline-scroll">
+      <div id="out">
+        <div class="empty-state">
+          <div class="empty-icon"></div>
+          <div class="empty-text">Enter a CIDR block and click Build</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Click any subnet to highlight its hierarchy &middot; Click again to deselect</footer>
+
+</div>
+
+<script>
+  let selections = [];
+
+  function ipToInt(ip) {
+    return ip.split('.').reduce((a, b) => (a << 8) + parseInt(b), 0) >>> 0;
+  }
+
+  function intToIp(i) {
+    return [(i >>> 24) & 255, (i >>> 16) & 255, (i >>> 8) & 255, i & 255].join('.');
+  }
+
+  function getHostCount(prefix) {
+    if (prefix === 32) return 1;
+    if (prefix === 31) return 2;
+    return Math.max(Math.pow(2, 32 - prefix) - 2, 0);
+  }
+
+  function formatHostCount(n) {
+    if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+    if (n >= 1000) return (n >= 10000 ? Math.round(n / 1000) : (n / 1000).toFixed(1)) + 'K';
+    return n;
+  }
+
+  function getIpRange(ip, prefix) {
+    const ipInt = ipToInt(ip);
+    const numAddresses = Math.pow(2, 32 - prefix);
+    const startIp = (ipInt & (((1 << prefix) - 1) << (32 - prefix))) >>> 0;
+    const endIp = (startIp + numAddresses - 1) >>> 0;
+    return { start: startIp, end: endIp };
+  }
+
+  function reapplyAllColors() {
+    document.querySelectorAll('.node').forEach(n => n.classList.remove('parent', 'child'));
+    selections.forEach(sel => {
+      sel.parentNode.classList.add('parent');
+      sel.childNodes.forEach(cn => cn.classList.add('child'));
+    });
+    updateLegend();
+  }
+
+  function updateLegend() {
+    const legend = document.getElementById('legend');
+    legend.innerHTML = '';
+    if (selections.length === 0) return;
+
+    const title = document.createElement('span');
+    title.className = 'legend-title';
+    title.textContent = 'Selected:';
+    legend.appendChild(title);
+
+    selections.forEach((sel, i) => {
+      const item = document.createElement('div');
+      item.className = 'legend-item';
+
+      const dot = document.createElement('div');
+      dot.className = 'legend-dot';
+
+      const txt = document.createElement('span');
+      txt.textContent = sel.parentNode.dataset.cidr;
+
+      const childCount = document.createElement('span');
+      childCount.style.cssText = 'font-size:10px;color:var(--text-dim);';
+      childCount.textContent = '+' + sel.childNodes.length;
+
+      item.appendChild(dot);
+      item.appendChild(txt);
+      item.appendChild(childCount);
+      legend.appendChild(item);
+    });
+  }
+
+  function handleClick(event) {
+    const clickedNode = event.currentTarget;
+
+    const existingIdx = selections.findIndex(s => s.parentNode === clickedNode);
+    if (existingIdx !== -1) {
+      selections.splice(existingIdx, 1);
+      reapplyAllColors();
+      return;
+    }
+
+    const parentIdx = selections.findIndex(s => s.childNodes.includes(clickedNode));
+    if (parentIdx !== -1) {
+      selections.splice(parentIdx, 1);
+      reapplyAllColors();
+    }
+
+    const cidr = clickedNode.dataset.cidr;
+    const [clickedIpStr, clickedPrefixStr] = cidr.split('/');
+    const clickedPrefix = parseInt(clickedPrefixStr);
+    const clickedRange = getIpRange(clickedIpStr, clickedPrefix);
+    const clickedLevel = parseInt(clickedNode.dataset.level);
+
+    const childNodes = [];
+    document.querySelectorAll('.node').forEach(node => {
+      if (node === clickedNode) return;
+      const nodeLevel = parseInt(node.dataset.level);
+      if (nodeLevel > clickedLevel) {
+        const [nodeIpStr, nodePrefixStr] = node.dataset.cidr.split('/');
+        const nodePrefix = parseInt(nodePrefixStr);
+        const nodeRange = getIpRange(nodeIpStr, nodePrefix);
+        if (nodeRange.start >= clickedRange.start && nodeRange.end <= clickedRange.end) {
+          childNodes.push(node);
+        }
+      }
+    });
+
+    selections.push({ parentNode: clickedNode, childNodes });
+    reapplyAllColors();
+  }
+
+  function clearAll() {
+    selections = [];
+    document.querySelectorAll('.node').forEach(n => n.classList.remove('parent', 'child'));
+    document.getElementById('legend').innerHTML = '';
+  }
+
+  function build() {
+    const base = document.getElementById('base').value.trim();
+    const depthInput = document.getElementById('depth');
+    let depth = parseInt(depthInput.value);
+
+    const parts = base.split('/');
+    if (parts.length !== 2) return;
+    const baseIp = parts[0];
+    const basePrefix = parseInt(parts[1]);
+
+    const maxDepth = 32 - 2 - basePrefix;
+    depthInput.max = maxDepth;
+    if (depth > maxDepth) { depth = maxDepth; depthInput.value = maxDepth; }
+
+    const baseStart = ipToInt(baseIp);
+    const baseSize = Math.pow(2, 32 - basePrefix);
+    const baseEnd = baseStart + baseSize;
+
+    const container = document.getElementById('out');
+    container.innerHTML = '';
+    selections = [];
+    document.getElementById('legend').innerHTML = '';
+
+    for (let d = 0; d <= depth; d++) {
+      const prefix = basePrefix + d;
+      if (prefix > 30) break;
+
+      const blockSize = Math.pow(2, 32 - prefix);
+      const hostCount = getHostCount(prefix);
+
+      const levelDiv = document.createElement('div');
+      levelDiv.className = 'level';
+
+      const label = document.createElement('div');
+      label.className = 'level-label';
+      label.textContent = '/' + prefix;
+      levelDiv.appendChild(label);
+
+      const nodesContainer = document.createElement('div');
+      nodesContainer.className = 'subnet-nodes-container';
+
+      for (let start = baseStart; start < baseEnd; start += blockSize) {
+        const left = ((start - baseStart) / baseSize) * 100;
+        const width = (blockSize / baseSize) * 100;
+        const cidr = intToIp(start) + '/' + prefix;
+
+        const node = document.createElement('div');
+        node.className = 'node';
+        node.style.left = left + '%';
+        node.style.width = 'calc(' + width + '% - 2px)';
+        node.style.marginLeft = '1px';
+        node.dataset.level = d;
+        node.dataset.cidr = cidr;
+
+        if (width < 8) {
+          node.title = cidr;
+          node.textContent = '/' + prefix;
+        } else if (width < 18) {
+          node.textContent = intToIp(start).split('.').slice(2).join('.') + '/' + prefix;
+          node.title = cidr;
+        } else {
+          node.textContent = cidr;
+        }
+
+        node.addEventListener('click', handleClick);
+        nodesContainer.appendChild(node);
+      }
+
+      levelDiv.appendChild(nodesContainer);
+
+      const hostCell = document.createElement('div');
+      hostCell.className = 'host-count-cell';
+      hostCell.innerHTML = '<span class="host-num">' + formatHostCount(hostCount) + '</span><span class="host-lbl">hosts</span>';
+      levelDiv.appendChild(hostCell);
+
+      container.appendChild(levelDiv);
+    }
+  }
+
+  build();
+</script>
+
+</body>
+</html>
