@@ -307,6 +307,66 @@
       color: var(--red) !important;
     }
 
+    /* ── Subnet tooltip ── */
+    .subnet-tooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.06);
+      padding: 10px 14px;
+      min-width: 210px;
+      font-family: var(--mono);
+    }
+
+    .subnet-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tt-header {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 2px 0;
+    }
+
+    .tt-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    .tt-value {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .tt-value.network { color: var(--accent); }
+    .tt-value.broadcast { color: var(--red); }
+    .tt-value.usable { color: var(--green); }
+
     .host-count-cell {
       grid-column: 3;
       padding: 0 10px;
@@ -360,9 +420,605 @@
       letter-spacing: 0.06em;
       text-align: center;
     }
+
+    /* ── IP Checker ───────────────────────────────────────────────────────── */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 28px 0 16px;
+    }
+
+    .section-divider-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-divider-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .checker-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .checker-inputs {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      padding: 14px 18px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .checker-inputs input[type="text"] {
+      width: 200px;
+    }
+
+    .checker-result {
+      padding: 18px 20px;
+      display: none;
+    }
+
+    .checker-result.visible { display: block; }
+
+    /* Status badge */
+    .result-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .result-status.inside {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+    }
+
+    .result-status.outside {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+
+    .result-status-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Role badge */
+    .result-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-left: 8px;
+    }
+
+    .result-role.role-network {
+      background: rgba(26,110,245,0.08);
+      border: 1px solid rgba(26,110,245,0.25);
+      color: var(--accent);
+    }
+
+    .result-role.role-host {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+    }
+
+    .result-role.role-broadcast {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+
+    /* Range bar */
+    .result-range {
+      margin-top: 14px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+    }
+
+    .range-title {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+    }
+
+    .range-track-wrap {
+      position: relative;
+      height: 28px;
+      margin-bottom: 6px;
+    }
+
+    .range-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .range-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0 4px;
+      transition: opacity 0.15s;
+    }
+
+    .range-seg.seg-network  { background: rgba(26,110,245,0.15); color: var(--accent); flex: 0 0 auto; }
+    .range-seg.seg-hosts    { background: var(--green-bg); color: var(--green); flex: 1; }
+    .range-seg.seg-broadcast{ background: var(--red-bg); color: var(--red); flex: 0 0 auto; }
+
+    /* highlighted IP marker */
+    .range-marker {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: var(--text);
+      border-radius: 1px;
+      display: none;
+      transition: left 0.2s;
+    }
+
+    .range-marker::after {
+      content: attr(data-ip);
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      padding: 1px 5px;
+    }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-mid);
+      margin-top: 4px;
+    }
+
+    .result-error {
+      font-size: 11px;
+      color: var(--red);
+      padding: 4px 0;
+    }
+
+    /* ── Theory Section ───────────────────────────────────────────────────── */
+    .theory-section {
+      margin-top: 0;
+    }
+
+    .theory-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .theory-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      cursor: pointer;
+      user-select: none;
+      gap: 12px;
+      transition: background 0.12s;
+    }
+
+    .theory-card-header:hover { background: var(--surface2); }
+
+    .theory-card-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theory-icon {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      background: rgba(26,110,245,0.08);
+      border: 1px solid rgba(26,110,245,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .theory-card-title {
+      font-family: var(--display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .theory-card-subtitle {
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+      margin-top: 1px;
+    }
+
+    .theory-chevron {
+      font-size: 12px;
+      color: var(--text-dim);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .theory-card.open .theory-chevron { transform: rotate(180deg); }
+
+    .theory-card-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .theory-card.open .theory-card-body { display: block; }
+
+    /* prose inside cards */
+    .theory-p {
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--text-mid);
+      margin-top: 14px;
+    }
+
+    .theory-p strong { color: var(--text); font-weight: 700; }
+    .theory-p code {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 1px 5px;
+      color: var(--accent);
+    }
+
+    .theory-h3 {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+
+    /* Bit diagram */
+    .bit-diagram {
+      margin-top: 16px;
+      overflow-x: auto;
+    }
+
+    .bit-row {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 3px;
+    }
+
+    .bit-cell {
+      width: 28px; height: 28px;
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .bit-cell.b1 { background: rgba(26,110,245,0.12); color: var(--accent); border: 1px solid rgba(26,110,245,0.2); }
+    .bit-cell.b0 { background: var(--surface2); color: var(--text-dim); border: 1px solid var(--border); }
+    .bit-cell.net { background: rgba(26,110,245,0.18); color: var(--accent); border: 1px solid rgba(26,110,245,0.3); }
+    .bit-cell.host { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .bit-cell.sep { width: 6px; background: transparent; border: none; }
+    .bit-cell.lbl { width: 60px; font-size: 9px; font-weight: 700; color: var(--text-dim); letter-spacing: 0.08em; background: transparent; border: none; justify-content: flex-end; padding-right: 6px; }
+    .bit-cell.dec { width: 36px; font-size: 10px; font-weight: 700; color: var(--text); background: transparent; border: none; }
+
+    .bit-label-row {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 2px;
+    }
+
+    .bit-pos-lbl {
+      width: 28px;
+      text-align: center;
+      font-size: 8px;
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    /* Octet breakdown */
+    .octet-grid {
+      display: flex;
+      gap: 4px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .octet-block {
+      flex: 1;
+      min-width: 120px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .octet-block.net-oct { border-color: rgba(26,110,245,0.35); background: rgba(26,110,245,0.05); }
+    .octet-block.host-oct { border-color: var(--green-border); background: var(--green-bg); }
+
+    .octet-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+    }
+
+    .octet-lbl {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .octet-block.net-oct .octet-lbl { color: var(--accent); }
+    .octet-block.host-oct .octet-lbl { color: var(--green); }
+    .octet-block:not(.net-oct):not(.host-oct) .octet-lbl { color: var(--text-dim); }
+
+    .octet-dot {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--border-strong);
+      display: flex;
+      align-items: center;
+      padding-top: 6px;
+    }
+
+    /* CIDR / mask table */
+    .theory-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 11px;
+    }
+
+    .theory-table th {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-align: left;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface2);
+    }
+
+    .theory-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-mid);
+      font-weight: 600;
+    }
+
+    .theory-table tr:last-child td { border-bottom: none; }
+    .theory-table tr:hover td { background: var(--surface2); }
+    .theory-table td.mono { font-family: var(--mono); font-size: 10px; color: var(--text); }
+    .theory-table td.accent { color: var(--accent); font-weight: 700; }
+    .theory-table td.green { color: var(--green); font-weight: 700; }
+
+    /* AND operation visual */
+    .and-op {
+      margin-top: 14px;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 11px;
+    }
+
+    .and-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .and-row .and-lbl {
+      width: 70px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    .and-row .and-bits {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+    }
+
+    .and-row.and-ip .and-bits { color: var(--text); }
+    .and-row.and-mask .and-bits { color: var(--accent); }
+    .and-row.and-result .and-bits { color: var(--green); font-weight: 700; }
+    .and-divider { height: 1px; background: var(--border); margin: 4px 0; }
+    .and-op-lbl { font-size: 10px; font-weight: 700; color: var(--accent); margin-right: 4px; }
+
+    /* Did you know */
+    .did-you-know {
+      margin-top: 16px;
+      background: rgba(26,110,245,0.04);
+      border: 1px solid rgba(26,110,245,0.15);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 10px 14px;
+      font-size: 11px;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    .did-you-know strong { color: var(--accent); }
+
+    /* Interactive IP builder */
+    .ip-builder {
+      margin-top: 16px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .ip-builder-title {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+
+    .ip-builder-inputs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .ip-builder-inputs input {
+      width: 54px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 4px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .ip-builder-inputs input:focus { border-color: var(--accent); }
+    .ip-builder-inputs input.invalid { border-color: var(--red-border); background: var(--red-bg); }
+
+    .ip-builder-dot {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--border-strong);
+    }
+
+    .ip-builder-bits {
+      display: flex;
+      gap: 2px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .ibb-group {
+      display: flex;
+      gap: 2px;
+    }
+
+    .ibb-sep { width: 8px; }
+
+    .ibb-bit {
+      width: 22px; height: 22px;
+      border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .ibb-bit.on  { background: rgba(26,110,245,0.15); color: var(--accent); border: 1px solid rgba(26,110,245,0.25); }
+    .ibb-bit.off { background: var(--surface2); color: var(--text-dim); border: 1px solid var(--border); }
+
+    .ip-builder-decimal {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-mid);
+    }
+
+    .ip-builder-decimal span { font-weight: 700; color: var(--text); }
   </style>
 </head>
 <body>
+
+<!-- Singleton tooltip -->
+<div class="subnet-tooltip" id="subnet-tooltip" role="tooltip" aria-hidden="true">
+  <div class="tt-header" id="tt-cidr"></div>
+  <div class="tt-row">
+    <span class="tt-label">Network</span>
+    <span class="tt-value network" id="tt-network"></span>
+  </div>
+  <div class="tt-row">
+    <span class="tt-label">First host</span>
+    <span class="tt-value usable" id="tt-first"></span>
+  </div>
+  <div class="tt-row">
+    <span class="tt-label">Last host</span>
+    <span class="tt-value usable" id="tt-last"></span>
+  </div>
+  <div class="tt-row">
+    <span class="tt-label">Broadcast</span>
+    <span class="tt-value broadcast" id="tt-broadcast"></span>
+  </div>
+</div>
 
 <div class="app-wrapper">
 
@@ -409,11 +1065,368 @@
 
   <footer>Click any subnet to highlight its hierarchy &middot; Click again to deselect</footer>
 
+  <!-- ── IP Checker ─────────────────────────────────────────────────────── -->
+  <div class="section-divider">
+    <div class="section-divider-line"></div>
+    <div class="section-divider-label">&#x2316; IP Address Checker</div>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <div class="checker-panel">
+    <div class="checker-inputs">
+      <div class="control-group">
+        <span class="control-label">IP Address</span>
+        <input type="text" id="chk-ip" value="192.168.1.100" spellcheck="false" placeholder="e.g. 10.0.0.5" />
+      </div>
+      <div class="control-group">
+        <span class="control-label">Network (CIDR)</span>
+        <input type="text" id="chk-cidr" value="192.168.1.0/24" spellcheck="false" placeholder="e.g. 10.0.0.0/8" />
+      </div>
+      <div class="btn-group">
+        <button class="btn-secondary" onclick="clearChecker()">Clear</button>
+        <button class="btn-primary" onclick="checkIp()">&#x2713; Check</button>
+      </div>
+    </div>
+
+    <div class="checker-result" id="chk-result">
+      <!-- filled dynamically -->
+    </div>
+  </div>
+
+  <footer>Click any subnet to highlight its hierarchy &middot; Click again to deselect</footer>
+
+  <!-- ── Theory Section ─────────────────────────────────────────────────── -->
+  <div class="section-divider" style="margin-top:32px;">
+    <div class="section-divider-line"></div>
+    <div class="section-divider-label">&#x1F4DA; IP Addressing — Theory</div>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <div class="theory-section">
+
+    <!-- Card 1: What is an IP address -->
+    <div class="theory-card open" id="tc1">
+      <div class="theory-card-header" id="tc1-header">
+        <div class="theory-card-header-left">
+          <div class="theory-icon">&#x1F310;</div>
+          <div>
+            <div class="theory-card-title">What is an IP Address?</div>
+            <div class="theory-card-subtitle">Structure &amp; notation of IPv4</div>
+          </div>
+        </div>
+        <div class="theory-chevron">&#x25BC;</div>
+      </div>
+      <div class="theory-card-body">
+        <p class="theory-p">
+          An <strong>IP address</strong> (Internet Protocol address) is a unique numerical label assigned to every device on a network.
+          Think of it like a postal address — it tells the network exactly where to deliver data packets.
+        </p>
+        <p class="theory-p">
+          IPv4 addresses are <strong>32-bit numbers</strong>, written as four groups of decimal digits separated by dots.
+          Each group is called an <strong>octet</strong> (because it represents 8 bits), and can hold a value from <code>0</code> to <code>255</code>.
+        </p>
+
+        <div class="theory-h3">Example — 192.168.1.100</div>
+        <div class="octet-grid" id="octet-demo"></div>
+
+        <p class="theory-p">
+          Since each octet is 8 bits and there are 4 octets, IPv4 has <strong>32 bits total</strong> — giving a theoretical
+          address space of 2<sup>32</sup> = <strong>4,294,967,296</strong> unique addresses.
+        </p>
+
+        <div class="did-you-know">
+          <strong>Did you know?</strong> IPv4 addresses are actually running out. That's why IPv6 was invented — it uses
+          128 bits and provides roughly 340 undecillion (3.4 × 10<sup>38</sup>) addresses. The subnet visualizer above
+          works with IPv4, the most common format you'll encounter today.
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Binary representation -->
+    <div class="theory-card" id="tc2">
+      <div class="theory-card-header" id="tc2-header">
+        <div class="theory-card-header-left">
+          <div class="theory-icon">&#x1101;</div>
+          <div>
+            <div class="theory-card-title">Binary &amp; Decimal Representation</div>
+            <div class="theory-card-subtitle">How computers really see IP addresses</div>
+          </div>
+        </div>
+        <div class="theory-chevron">&#x25BC;</div>
+      </div>
+      <div class="theory-card-body">
+        <p class="theory-p">
+          Computers work in binary — everything is <code>0</code>s and <code>1</code>s.
+          Each octet of an IP address is stored as 8 binary digits (bits), where each position represents
+          a power of 2, from 2<sup>7</sup> (128) on the left down to 2<sup>0</sup> (1) on the right.
+        </p>
+
+        <div class="theory-h3">Octet Bit Weights</div>
+        <div class="bit-diagram" id="bit-weights-diagram"></div>
+
+        <div class="theory-h3">Full IP in Binary — 192.168.1.100</div>
+        <div class="bit-diagram" id="full-ip-diagram"></div>
+
+        <p class="theory-p">
+          To convert <code>192</code> to binary: 128+64 = 192, so bits 7 and 6 are <code>1</code>, the rest are <code>0</code> → <code>11000000</code>.
+          Each octet converts independently — the dot notation is just a human-readable shorthand.
+        </p>
+
+        <div class="theory-h3">&#x1F9EA; Interactive — Build Your Own IP</div>
+        <div class="ip-builder">
+          <div class="ip-builder-title">Type any IP address to see its binary breakdown</div>
+          <div class="ip-builder-inputs">
+            <input type="text" class="ibi" id="ibi0" value="192" maxlength="3" oninput="updateIpBuilder()" />
+            <span class="ip-builder-dot">.</span>
+            <input type="text" class="ibi" id="ibi1" value="168" maxlength="3" oninput="updateIpBuilder()" />
+            <span class="ip-builder-dot">.</span>
+            <input type="text" class="ibi" id="ibi2" value="1" maxlength="3" oninput="updateIpBuilder()" />
+            <span class="ip-builder-dot">.</span>
+            <input type="text" class="ibi" id="ibi3" value="100" maxlength="3" oninput="updateIpBuilder()" />
+          </div>
+          <div class="ip-builder-bits" id="ibb-display"></div>
+          <div class="ip-builder-decimal" id="ibb-decimal"></div>
+        </div>
+
+        <div class="did-you-know">
+          <strong>Did you know?</strong> The reason subnet masks look like <code>255.255.255.0</code> is because
+          255 in binary is <code>11111111</code> — eight consecutive 1-bits. Masks are always a solid block of 1s
+          followed by a solid block of 0s, never mixed.
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Network vs Host portion -->
+    <div class="theory-card" id="tc3">
+      <div class="theory-card-header" id="tc3-header">
+        <div class="theory-card-header-left">
+          <div class="theory-icon">&#x2702;</div>
+          <div>
+            <div class="theory-card-title">Network vs Host Portion</div>
+            <div class="theory-card-subtitle">How an IP address is split into two roles</div>
+          </div>
+        </div>
+        <div class="theory-chevron">&#x25BC;</div>
+      </div>
+      <div class="theory-card-body">
+        <p class="theory-p">
+          An IP address has two logical parts. The <strong style="color:var(--accent)">network portion</strong> identifies
+          which network a device belongs to — like a street name. The <strong style="color:var(--green)">host portion</strong>
+          identifies the specific device on that network — like a house number.
+        </p>
+        <p class="theory-p">
+          The boundary between these two portions is not fixed — it's defined by the <strong>subnet mask</strong>.
+          A longer network portion means fewer hosts per network (but more possible networks), and vice versa.
+        </p>
+
+        <div class="theory-h3">Example — 192.168.1.100 with /24 mask</div>
+        <div class="bit-diagram" id="net-host-diagram"></div>
+
+        <p class="theory-p">
+          In a <code>/24</code> network, the first 24 bits are the network portion and the last 8 bits are
+          the host portion. All devices sharing the same first 24 bits are on the same network.
+        </p>
+
+        <div class="did-you-know">
+          <strong>Did you know?</strong> Routers use only the <em>network portion</em> to decide where to
+          forward packets. The host portion is irrelevant to routing — it's only used once the packet
+          arrives on the correct local network.
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: Subnet masks & CIDR -->
+    <div class="theory-card" id="tc4">
+      <div class="theory-card-header" id="tc4-header">
+        <div class="theory-card-header-left">
+          <div class="theory-icon">&#x1F9F1;</div>
+          <div>
+            <div class="theory-card-title">Subnet Masks &amp; CIDR Notation</div>
+            <div class="theory-card-subtitle">Two ways to express the same boundary</div>
+          </div>
+        </div>
+        <div class="theory-chevron">&#x25BC;</div>
+      </div>
+      <div class="theory-card-body">
+        <p class="theory-p">
+          A <strong>subnet mask</strong> is a 32-bit pattern where all the <strong>network bits are 1</strong>
+          and all the <strong>host bits are 0</strong>. Bitwise ANDing the mask with an IP address strips away
+          the host portion and reveals the network address.
+        </p>
+        <p class="theory-p">
+          <strong>CIDR notation</strong> (Classless Inter-Domain Routing) is a shorthand — the number after
+          the slash simply counts how many leading bits are 1s in the mask. <code>/24</code> means
+          24 ones followed by 8 zeros.
+        </p>
+
+        <div class="theory-h3">Common Subnet Masks</div>
+        <table class="theory-table">
+          <thead>
+            <tr><th>CIDR</th><th>Subnet Mask</th><th>Binary (first octet…)</th><th>Hosts</th><th>Use case</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="accent">/8</td> <td class="mono">255.0.0.0</td>    <td class="mono">11111111.00000000…</td><td class="green">16,777,214</td><td>Large ISP/cloud</td></tr>
+            <tr><td class="accent">/16</td><td class="mono">255.255.0.0</td>  <td class="mono">11111111.11111111…</td><td class="green">65,534</td>    <td>Enterprise campus</td></tr>
+            <tr><td class="accent">/24</td><td class="mono">255.255.255.0</td><td class="mono">11111111.11111111.11111111.00000000</td><td class="green">254</td>  <td>Home / small office</td></tr>
+            <tr><td class="accent">/28</td><td class="mono">255.255.255.240</td><td class="mono">…11110000</td><td class="green">14</td>   <td>Small VLAN</td></tr>
+            <tr><td class="accent">/30</td><td class="mono">255.255.255.252</td><td class="mono">…11111100</td><td class="green">2</td>    <td>Point-to-point link</td></tr>
+            <tr><td class="accent">/32</td><td class="mono">255.255.255.255</td><td class="mono">11111111.11111111.11111111.11111111</td><td class="green">1</td> <td>Single host / loopback</td></tr>
+          </tbody>
+        </table>
+
+        <div class="did-you-know">
+          <strong>Did you know?</strong> Before CIDR was introduced in 1993, the internet used rigid "classful"
+          addressing: Class A (/8), Class B (/16), and Class C (/24). A company needing 300 addresses had to
+          buy an entire Class B block of 65,534 — wasting over 65,000 addresses. CIDR allows any prefix length,
+          eliminating this waste.
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5: Bitwise AND -->
+    <div class="theory-card" id="tc5">
+      <div class="theory-card-header" id="tc5-header">
+        <div class="theory-card-header-left">
+          <div class="theory-icon">&amp;</div>
+          <div>
+            <div class="theory-card-title">Bitwise AND — Finding Network Boundaries</div>
+            <div class="theory-card-subtitle">The operation that defines every subnet</div>
+          </div>
+        </div>
+        <div class="theory-chevron">&#x25BC;</div>
+      </div>
+      <div class="theory-card-body">
+        <p class="theory-p">
+          The <strong>bitwise AND</strong> operation compares two bits at a time: the result is <code>1</code>
+          only if <em>both</em> inputs are <code>1</code>, otherwise it's <code>0</code>.
+          Applied across 32 bits, it masks away the host portion of an IP, leaving only the network address.
+        </p>
+
+        <div class="theory-h3">Truth Table</div>
+        <table class="theory-table" style="max-width:220px">
+          <thead><tr><th>A</th><th>B</th><th>A AND B</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td class="accent">0</td></tr>
+            <tr><td>0</td><td>1</td><td class="accent">0</td></tr>
+            <tr><td>1</td><td>0</td><td class="accent">0</td></tr>
+            <tr><td>1</td><td>1</td><td class="green">1</td></tr>
+          </tbody>
+        </table>
+
+        <div class="theory-h3">Example — What network does 192.168.1.100 belong to with /24?</div>
+        <div class="and-op">
+          <div class="and-row and-ip">
+            <span class="and-lbl">IP address</span>
+            <span class="and-bits">11000000.10101000.00000001.<strong>01100100</strong></span>
+          </div>
+          <div class="and-row and-mask">
+            <span class="and-lbl">Mask /24</span>
+            <span class="and-bits">11111111.11111111.11111111.<strong>00000000</strong></span>
+          </div>
+          <div class="and-divider"></div>
+          <div class="and-row and-result">
+            <span class="and-lbl"><span class="and-op-lbl">AND</span> Network</span>
+            <span class="and-bits">11000000.10101000.00000001.<strong>00000000</strong></span>
+          </div>
+        </div>
+        <p class="theory-p">
+          The mask's 0-bits <em>zero out</em> the host portion, leaving <code>192.168.1.0</code> — the network address.
+          Any IP whose AND result matches this value lives in the same subnet.
+          This is exactly the logic used in the <strong>IP Checker</strong> above.
+        </p>
+
+        <div class="did-you-know">
+          <strong>Did you know?</strong> Every operating system performs this AND operation automatically
+          when you type an IP and prefix. If the result matches the network route in the routing table,
+          the packet is sent directly on-link. If not, it's sent to the default gateway (your router).
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6: Network, Broadcast, Hosts -->
+    <div class="theory-card" id="tc6">
+      <div class="theory-card-header" id="tc6-header">
+        <div class="theory-card-header-left">
+          <div class="theory-icon">&#x1F4E1;</div>
+          <div>
+            <div class="theory-card-title">Network, Broadcast &amp; Usable Hosts</div>
+            <div class="theory-card-subtitle">The three roles every subnet address can play</div>
+          </div>
+        </div>
+        <div class="theory-chevron">&#x25BC;</div>
+      </div>
+      <div class="theory-card-body">
+        <p class="theory-p">
+          Within any subnet, three categories of addresses exist. Understanding them is critical because
+          only one category can actually be assigned to a device.
+        </p>
+
+        <div class="theory-h3">The three address types</div>
+        <table class="theory-table">
+          <thead><tr><th>Type</th><th>Rule</th><th>Example in 192.168.1.0/24</th><th>Assignable?</th></tr></thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--accent);font-weight:700">Network</td>
+              <td>All host bits = 0</td>
+              <td class="mono">192.168.1.<strong>0</strong></td>
+              <td style="color:var(--red)">&#x2717; No</td>
+            </tr>
+            <tr>
+              <td style="color:var(--green);font-weight:700">Usable Hosts</td>
+              <td>Any value between network and broadcast</td>
+              <td class="mono">192.168.1.<strong>1–254</strong></td>
+              <td style="color:var(--green)">&#x2713; Yes</td>
+            </tr>
+            <tr>
+              <td style="color:var(--red);font-weight:700">Broadcast</td>
+              <td>All host bits = 1</td>
+              <td class="mono">192.168.1.<strong>255</strong></td>
+              <td style="color:var(--red)">&#x2717; No</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="theory-h3">Formula — Host count from prefix length</div>
+        <p class="theory-p">
+          If the prefix length is <strong>n</strong>, then the host portion has <strong>(32 − n)</strong> bits.
+          That gives 2<sup>(32−n)</sup> total addresses. Subtract 2 (network + broadcast) to get usable hosts:
+        </p>
+        <div class="and-op" style="margin-top:10px;">
+          <div class="and-row" style="gap:12px;">
+            <span class="and-lbl" style="width:auto;color:var(--text)">Usable hosts</span>
+            <span class="and-bits" style="color:var(--green)">= 2<sup>(32 − prefix)</sup> − 2</span>
+          </div>
+          <div class="and-divider"></div>
+          <div class="and-row" style="gap:12px;">
+            <span class="and-lbl" style="width:auto;color:var(--text-dim)">/24 example</span>
+            <span class="and-bits" style="color:var(--green)">= 2<sup>8</sup> − 2 = 256 − 2 = <strong>254</strong></span>
+          </div>
+        </div>
+
+        <p class="theory-p">
+          The <strong>broadcast address</strong> is derived by setting all host bits to 1.
+          A packet sent to the broadcast address is delivered to <em>every device</em> on the subnet simultaneously.
+        </p>
+
+        <div class="did-you-know">
+          <strong>Did you know?</strong> A <code>/31</code> subnet has only 2 addresses — both of which are
+          usable! RFC 3021 redefined the rules for point-to-point links: there's no network or broadcast address,
+          just two peers. A <code>/32</code> is a single host — used for loopback addresses (<code>127.0.0.1</code>)
+          and individual host routes. The tooltip on every node in the visualizer above handles these edge cases correctly.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end theory-section -->
+
+  <footer style="margin-top:32px;">IP Addressing Theory &middot; Subnet Visualizer &middot; IP Checker — all in one place</footer>
+
 </div>
 
 <script>
   let selections = [];
 
+  // ── IP helpers ────────────────────────────────────────────────────────────
   function ipToInt(ip) {
     return ip.split('.').reduce((a, b) => (a << 8) + parseInt(b), 0) >>> 0;
   }
@@ -442,6 +1455,79 @@
     return { start: startIp, end: endIp };
   }
 
+  // ── Precompute subnet info for a CIDR ─────────────────────────────────────
+  function computeSubnetInfo(cidr) {
+    const [ipStr, prefixStr] = cidr.split('/');
+    const prefix = parseInt(prefixStr);
+    const range = getIpRange(ipStr, prefix);
+
+    const networkAddr  = intToIp(range.start);
+    const broadcastAddr = intToIp(range.end);
+
+    let firstUsable, lastUsable;
+    if (prefix >= 31) {
+      // /31 point-to-point: both addresses usable; /32 single host
+      firstUsable = networkAddr;
+      lastUsable  = broadcastAddr;
+    } else {
+      firstUsable = intToIp(range.start + 1);
+      lastUsable  = intToIp(range.end   - 1);
+    }
+
+    return { networkAddr, firstUsable, lastUsable, broadcastAddr };
+  }
+
+  // ── Tooltip logic ─────────────────────────────────────────────────────────
+  const tooltip   = document.getElementById('subnet-tooltip');
+  const ttCidr    = document.getElementById('tt-cidr');
+  const ttNetwork = document.getElementById('tt-network');
+  const ttFirst   = document.getElementById('tt-first');
+  const ttLast    = document.getElementById('tt-last');
+  const ttBcast   = document.getElementById('tt-broadcast');
+
+  const MARGIN = 12; // px gap from cursor
+
+  function positionTooltip(mouseX, mouseY) {
+    const tw = tooltip.offsetWidth  || 224;
+    const th = tooltip.offsetHeight || 110;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    let left = mouseX + MARGIN;
+    let top  = mouseY + MARGIN;
+
+    // Flip horizontally if too close to right edge
+    if (left + tw + MARGIN > vw) left = mouseX - tw - MARGIN;
+    // Flip vertically if too close to bottom edge
+    if (top  + th + MARGIN > vh) top  = mouseY - th - MARGIN;
+
+    // Final clamp so it never goes off-screen
+    left = Math.max(MARGIN, Math.min(left, vw - tw - MARGIN));
+    top  = Math.max(MARGIN, Math.min(top,  vh - th - MARGIN));
+
+    tooltip.style.left = left + 'px';
+    tooltip.style.top  = top  + 'px';
+  }
+
+  function showTooltip(node, mouseX, mouseY) {
+    const info = node._subnetInfo;   // already precomputed
+    ttCidr.textContent    = node.dataset.cidr;
+    ttNetwork.textContent = info.networkAddr;
+    ttFirst.textContent   = info.firstUsable;
+    ttLast.textContent    = info.lastUsable;
+    ttBcast.textContent   = info.broadcastAddr;
+
+    positionTooltip(mouseX, mouseY);
+    tooltip.removeAttribute('aria-hidden');
+    tooltip.classList.add('visible');
+  }
+
+  function hideTooltip() {
+    tooltip.classList.remove('visible');
+    tooltip.setAttribute('aria-hidden', 'true');
+  }
+
+  // ── Selection & highlight logic ───────────────────────────────────────────
   function reapplyAllColors() {
     document.querySelectorAll('.node').forEach(n => n.classList.remove('parent', 'child'));
     selections.forEach(sel => {
@@ -461,7 +1547,7 @@
     title.textContent = 'Selected:';
     legend.appendChild(title);
 
-    selections.forEach((sel, i) => {
+    selections.forEach((sel) => {
       const item = document.createElement('div');
       item.className = 'legend-item';
 
@@ -484,7 +1570,13 @@
 
   function handleClick(event) {
     const clickedNode = event.currentTarget;
+    const cidr = clickedNode.dataset.cidr;
+    const [clickedIpStr, clickedPrefixStr] = cidr.split('/');
+    const clickedPrefix = parseInt(clickedPrefixStr);
+    const clickedRange = getIpRange(clickedIpStr, clickedPrefix);
+    const clickedLevel = parseInt(clickedNode.dataset.level);
 
+    // 1. If the node is ALREADY the primary selected parent, deselect it and exit
     const existingIdx = selections.findIndex(s => s.parentNode === clickedNode);
     if (existingIdx !== -1) {
       selections.splice(existingIdx, 1);
@@ -492,35 +1584,53 @@
       return;
     }
 
-    const parentIdx = selections.findIndex(s => s.childNodes.includes(clickedNode));
-    if (parentIdx !== -1) {
-      selections.splice(parentIdx, 1);
-      reapplyAllColors();
-    }
+    // 2. Remove any existing selections that are CHILDREN of the clicked node
+    // Logic: If a stored selection's start/end is within the clicked range, it's a child.
+    selections = selections.filter(sel => {
+      const selCidr = sel.parentNode.dataset.cidr;
+      const [selIp, selPrefix] = selCidr.split('/');
+      const selRange = getIpRange(selIp, parseInt(selPrefix));
 
-    const cidr = clickedNode.dataset.cidr;
-    const [clickedIpStr, clickedPrefixStr] = cidr.split('/');
-    const clickedPrefix = parseInt(clickedPrefixStr);
-    const clickedRange = getIpRange(clickedIpStr, clickedPrefix);
-    const clickedLevel = parseInt(clickedNode.dataset.level);
+      // Keep only if NOT a child of the clicked node
+      const isChild = (selRange.start >= clickedRange.start && selRange.end <= clickedRange.end);
+      return !isChild;
+    });
 
+    // 3. Remove any existing selection that is a PARENT of the clicked node
+    // Logic: If the clicked range is within a stored selection's range, that selection is a parent.
+    selections = selections.filter(sel => {
+      const selCidr = sel.parentNode.dataset.cidr;
+      const [selIp, selPrefix] = selCidr.split('/');
+      const selRange = getIpRange(selIp, parseInt(selPrefix));
+
+      // Keep only if NOT a parent of the clicked node
+      const isParent = (clickedRange.start >= selRange.start && clickedRange.end <= selRange.end);
+      return !isParent;
+    });
+
+    // 4. Identify all nodes in the DOM that are children of the new selection for highlighting
     const childNodes = [];
     document.querySelectorAll('.node').forEach(node => {
       if (node === clickedNode) return;
       const nodeLevel = parseInt(node.dataset.level);
+
+      // Only check nodes at deeper levels (higher prefix numbers)
       if (nodeLevel > clickedLevel) {
         const [nodeIpStr, nodePrefixStr] = node.dataset.cidr.split('/');
         const nodePrefix = parseInt(nodePrefixStr);
         const nodeRange = getIpRange(nodeIpStr, nodePrefix);
+
         if (nodeRange.start >= clickedRange.start && nodeRange.end <= clickedRange.end) {
           childNodes.push(node);
         }
       }
     });
 
+    // 5. Finalize the new unique selection
     selections.push({ parentNode: clickedNode, childNodes });
     reapplyAllColors();
   }
+
 
   function clearAll() {
     selections = [];
@@ -528,6 +1638,7 @@
     document.getElementById('legend').innerHTML = '';
   }
 
+  // ── Build ─────────────────────────────────────────────────────────────────
   function build() {
     const base = document.getElementById('base').value.trim();
     const depthInput = document.getElementById('depth');
@@ -543,13 +1654,14 @@
     if (depth > maxDepth) { depth = maxDepth; depthInput.value = maxDepth; }
 
     const baseStart = ipToInt(baseIp);
-    const baseSize = Math.pow(2, 32 - basePrefix);
-    const baseEnd = baseStart + baseSize;
+    const baseSize  = Math.pow(2, 32 - basePrefix);
+    const baseEnd   = baseStart + baseSize;
 
     const container = document.getElementById('out');
     container.innerHTML = '';
     selections = [];
     document.getElementById('legend').innerHTML = '';
+    hideTooltip();
 
     for (let d = 0; d <= depth; d++) {
       const prefix = basePrefix + d;
@@ -570,29 +1682,47 @@
       nodesContainer.className = 'subnet-nodes-container';
 
       for (let start = baseStart; start < baseEnd; start += blockSize) {
-        const left = ((start - baseStart) / baseSize) * 100;
+        const left  = ((start - baseStart) / baseSize) * 100;
         const width = (blockSize / baseSize) * 100;
-        const cidr = intToIp(start) + '/' + prefix;
+        const cidr  = intToIp(start) + '/' + prefix;
+
+        // ── Precompute and cache subnet info ──
+        const info = computeSubnetInfo(cidr);
 
         const node = document.createElement('div');
         node.className = 'node';
-        node.style.left = left + '%';
-        node.style.width = 'calc(' + width + '% - 2px)';
+        node.style.left      = left + '%';
+        node.style.width     = 'calc(' + width + '% - 2px)';
         node.style.marginLeft = '1px';
         node.dataset.level = d;
-        node.dataset.cidr = cidr;
+        node.dataset.cidr  = cidr;
+
+        // Store precomputed info directly on the element — no recalc on hover
+        node._subnetInfo = info;
+
+        // Title attribute fallback (browser native tooltip)
+        // node.title = [
+        //   cidr,
+        //   'Network:   ' + info.networkAddr,
+        //   'First:     ' + info.firstUsable,
+        //   'Last:      ' + info.lastUsable,
+        //   'Broadcast: ' + info.broadcastAddr
+        // ].join('\n');
 
         if (width < 8) {
-          node.title = cidr;
           node.textContent = '/' + prefix;
         } else if (width < 18) {
           node.textContent = intToIp(start).split('.').slice(2).join('.') + '/' + prefix;
-          node.title = cidr;
         } else {
           node.textContent = cidr;
         }
 
         node.addEventListener('click', handleClick);
+
+        node.addEventListener('mouseenter', (e) => showTooltip(node, e.clientX, e.clientY));
+        node.addEventListener('mousemove',  (e) => positionTooltip(e.clientX, e.clientY));
+        node.addEventListener('mouseleave', hideTooltip);
+
         nodesContainer.appendChild(node);
       }
 
@@ -600,7 +1730,9 @@
 
       const hostCell = document.createElement('div');
       hostCell.className = 'host-count-cell';
-      hostCell.innerHTML = '<span class="host-num">' + formatHostCount(hostCount) + '</span><span class="host-lbl">hosts</span>';
+      hostCell.innerHTML =
+        '<span class="host-num">' + formatHostCount(hostCount) + '</span>' +
+        '<span class="host-lbl">hosts</span>';
       levelDiv.appendChild(hostCell);
 
       container.appendChild(levelDiv);
@@ -608,6 +1740,403 @@
   }
 
   build();
+
+  // ── IP Checker ────────────────────────────────────────────────────────────
+
+  function isValidIp(ip) {
+    return /^(\d{1,3}\.){3}\d{1,3}$/.test(ip) &&
+      ip.split('.').every(o => parseInt(o) >= 0 && parseInt(o) <= 255);
+  }
+
+  function isValidCidr(cidr) {
+    const parts = cidr.split('/');
+    if (parts.length !== 2) return false;
+    const prefix = parseInt(parts[1]);
+    return isValidIp(parts[0]) && !isNaN(prefix) && prefix >= 0 && prefix <= 32;
+  }
+
+  function classifyIp(ipInt, networkInt, broadcastInt, prefix) {
+    if (prefix === 32) return 'host';           // single-host network
+    if (prefix === 31) return 'host';           // point-to-point, both usable
+    if (ipInt === networkInt)   return 'network';
+    if (ipInt === broadcastInt) return 'broadcast';
+    return 'host';
+  }
+
+  function checkIp() {
+    const ipRaw   = document.getElementById('chk-ip').value.trim();
+    const cidrRaw = document.getElementById('chk-cidr').value.trim();
+    const result  = document.getElementById('chk-result');
+
+    result.innerHTML = '';
+
+    // Validate inputs
+    if (!isValidIp(ipRaw)) {
+      result.innerHTML = '<div class="result-error">&#x26A0; Invalid IP address — use dotted decimal (e.g. 192.168.1.5)</div>';
+      result.classList.add('visible');
+      return;
+    }
+    if (!isValidCidr(cidrRaw)) {
+      result.innerHTML = '<div class="result-error">&#x26A0; Invalid CIDR notation — use format like 192.168.1.0/24</div>';
+      result.classList.add('visible');
+      return;
+    }
+
+    const [netIpStr, prefixStr] = cidrRaw.split('/');
+    const prefix = parseInt(prefixStr);
+    const totalAddresses = Math.pow(2, 32 - prefix);
+
+    // Calculate canonical network bounds
+    const range        = getIpRange(netIpStr, prefix);
+    const networkInt   = range.start;
+    const broadcastInt = range.end;
+    const networkAddr  = intToIp(networkInt);
+    const broadcastAddr = intToIp(broadcastInt);
+    const firstUsable  = prefix <= 30 ? intToIp(networkInt + 1)  : networkAddr;
+    const lastUsable   = prefix <= 30 ? intToIp(broadcastInt - 1) : broadcastAddr;
+
+    const ipInt    = ipToInt(ipRaw);
+    const inside   = ipInt >= networkInt && ipInt <= broadcastInt;
+    const role     = inside ? classifyIp(ipInt, networkInt, broadcastInt, prefix) : null;
+
+    // ── Status line ──
+    const statusDiv = document.createElement('div');
+    const dotEl = document.createElement('span');
+    dotEl.className = 'result-status-dot';
+    const statusText = document.createElement('span');
+
+    if (inside) {
+      statusDiv.className = 'result-status inside';
+      statusText.textContent = ipRaw + ' is inside ' + cidrRaw;
+      statusDiv.appendChild(dotEl);
+      statusDiv.appendChild(statusText);
+
+      // Role badge
+      const roleBadge = document.createElement('span');
+      const roleMap = {
+        network:   { cls: 'role-network',   label: 'Network Address' },
+        host:      { cls: 'role-host',      label: 'Usable Host' },
+        broadcast: { cls: 'role-broadcast', label: 'Broadcast Address' },
+      };
+      const rm = roleMap[role];
+      roleBadge.className = 'result-role ' + rm.cls;
+      roleBadge.textContent = rm.label;
+
+      const line = document.createElement('div');
+      line.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:14px;';
+      line.appendChild(statusDiv);
+      line.appendChild(roleBadge);
+      result.appendChild(line);
+    } else {
+      statusDiv.className = 'result-status outside';
+      statusText.textContent = ipRaw + ' is outside ' + cidrRaw;
+      statusDiv.appendChild(dotEl);
+      statusDiv.appendChild(statusText);
+      statusDiv.style.marginBottom = '14px';
+      result.appendChild(statusDiv);
+    }
+
+    // ── Range visualisation ──
+    const rangeBox = document.createElement('div');
+    rangeBox.className = 'result-range';
+
+    const rangeTitle = document.createElement('div');
+    rangeTitle.className = 'range-title';
+    rangeTitle.textContent = 'Network range — ' + networkAddr + ' → ' + broadcastAddr +
+      ' (' + totalAddresses.toLocaleString() + ' addresses)';
+    rangeBox.appendChild(rangeTitle);
+
+    // Track
+    const trackWrap = document.createElement('div');
+    trackWrap.className = 'range-track-wrap';
+
+    const track = document.createElement('div');
+    track.className = 'range-track';
+
+    // Segments: network | hosts | broadcast (only if /30 or smaller)
+    if (prefix <= 30) {
+      const hostCount    = totalAddresses - 2;
+      const networkPct   = (1 / totalAddresses) * 100;
+      const broadcastPct = (1 / totalAddresses) * 100;
+      const hostPct      = 100 - networkPct - broadcastPct;
+
+      const segN = document.createElement('div');
+      segN.className = 'range-seg seg-network';
+      segN.style.width = Math.max(networkPct, 3) + '%';
+      segN.textContent = 'NET';
+
+      const segH = document.createElement('div');
+      segH.className = 'range-seg seg-hosts';
+      segH.textContent = hostCount.toLocaleString() + ' hosts';
+
+      const segB = document.createElement('div');
+      segB.className = 'range-seg seg-broadcast';
+      segB.style.width = Math.max(broadcastPct, 3) + '%';
+      segB.textContent = 'BCT';
+
+      track.appendChild(segN);
+      track.appendChild(segH);
+      track.appendChild(segB);
+    } else {
+      // /31 or /32 — no broadcast/network concept
+      const segH = document.createElement('div');
+      segH.className = 'range-seg seg-hosts';
+      segH.style.width = '100%';
+      segH.textContent = prefix === 32 ? 'Host /32' : 'Point-to-point /31';
+      track.appendChild(segH);
+    }
+
+    // Marker for the queried IP
+    if (inside) {
+      const marker = document.createElement('div');
+      marker.className = 'range-marker';
+      const relPos = ((ipInt - networkInt) / (totalAddresses - 1 || 1)) * 100;
+      marker.style.left = relPos + '%';
+      marker.style.display = 'block';
+      marker.setAttribute('data-ip', ipRaw);
+      track.appendChild(marker);
+    }
+
+    trackWrap.appendChild(track);
+    rangeBox.appendChild(trackWrap);
+
+    // Labels row
+    const labels = document.createElement('div');
+    labels.className = 'range-labels';
+
+    const lblLeft = document.createElement('span');
+    lblLeft.textContent = networkAddr;
+    const lblMid = document.createElement('span');
+    if (prefix <= 30) {
+      lblMid.textContent = firstUsable + ' – ' + lastUsable;
+      lblMid.style.color = 'var(--green)';
+      lblMid.style.fontWeight = '700';
+    }
+    const lblRight = document.createElement('span');
+    lblRight.textContent = broadcastAddr;
+
+    labels.appendChild(lblLeft);
+    labels.appendChild(lblMid);
+    labels.appendChild(lblRight);
+    rangeBox.appendChild(labels);
+
+    result.appendChild(rangeBox);
+    result.classList.add('visible');
+  }
+
+  function clearChecker() {
+    const result = document.getElementById('chk-result');
+    result.innerHTML = '';
+    result.classList.remove('visible');
+    document.getElementById('chk-ip').value   = '';
+    document.getElementById('chk-cidr').value = '';
+  }
+
+  // Allow Enter key to trigger check from either input
+  ['chk-ip', 'chk-cidr'].forEach(id => {
+    document.getElementById(id).addEventListener('keydown', e => {
+      if (e.key === 'Enter') checkIp();
+    });
+  });
+
+  // ── Theory section JS ─────────────────────────────────────────────────────
+
+  function toggleCard(id) {
+    document.getElementById(id).classList.toggle('open');
+  }
+
+  // Single-octet bit weights diagram
+  function renderBitWeights() {
+    const el = document.getElementById('bit-weights-diagram');
+    if (!el) return;
+    const weights = [128, 64, 32, 16, 8, 4, 2, 1];
+    const example = 192;
+
+    // Power labels row
+    const posRow = document.createElement('div');
+    posRow.className = 'bit-row';
+    const posLblSpacer = document.createElement('div');
+    posLblSpacer.className = 'bit-cell lbl';
+    posLblSpacer.textContent = 'Power';
+    posRow.appendChild(posLblSpacer);
+    weights.forEach((w, i) => {
+      const c = document.createElement('div');
+      c.className = 'bit-cell b0';
+      c.style.fontSize = '8px';
+      c.textContent = '2' + '⁺' + (7 - i);   // unicode superscript fallback
+      c.title = '2^' + (7 - i) + ' = ' + w;
+      posRow.appendChild(c);
+    });
+    el.appendChild(posRow);
+
+    // Weight value row
+    const wRow = document.createElement('div');
+    wRow.className = 'bit-row';
+    const wLbl = document.createElement('div');
+    wLbl.className = 'bit-cell lbl';
+    wLbl.textContent = 'Value';
+    wRow.appendChild(wLbl);
+    weights.forEach(w => {
+      const c = document.createElement('div');
+      c.className = 'bit-cell b1';
+      c.style.fontSize = '9px';
+      c.textContent = w;
+      wRow.appendChild(c);
+    });
+    el.appendChild(wRow);
+
+    // Example 192 bits
+    const bRow = document.createElement('div');
+    bRow.className = 'bit-row';
+    const bLbl = document.createElement('div');
+    bLbl.className = 'bit-cell lbl';
+    bLbl.textContent = '192 =';
+    bRow.appendChild(bLbl);
+    weights.forEach(w => {
+      const bit = (example & w) ? 1 : 0;
+      const c = document.createElement('div');
+      c.className = 'bit-cell ' + (bit ? 'b1' : 'b0');
+      c.textContent = bit;
+      bRow.appendChild(c);
+    });
+    el.appendChild(bRow);
+  }
+
+  // Full IP binary (4 octets)
+  function renderFullIpDiagram() {
+    const el = document.getElementById('full-ip-diagram');
+    if (!el) return;
+    const ip = [192, 168, 1, 100];
+
+    ip.forEach((octet, oi) => {
+      const row = document.createElement('div');
+      row.className = 'bit-row';
+      row.style.marginBottom = '4px';
+
+      const lbl = document.createElement('div');
+      lbl.className = 'bit-cell lbl';
+      lbl.textContent = octet + ' =';
+      row.appendChild(lbl);
+
+      for (let b = 7; b >= 0; b--) {
+        const bit = (octet >> b) & 1;
+        const c = document.createElement('div');
+        c.className = 'bit-cell ' + (bit ? 'b1' : 'b0');
+        c.textContent = bit;
+        row.appendChild(c);
+      }
+
+      const dec = document.createElement('div');
+      dec.className = 'bit-cell dec';
+      dec.textContent = '= ' + octet;
+      row.appendChild(dec);
+
+      el.appendChild(row);
+    });
+  }
+
+  // Network / host split diagram
+  function renderNetHostDiagram() {
+    const el = document.getElementById('net-host-diagram');
+    if (!el) return;
+    const ip = [192, 168, 1, 100];
+    const prefix = 24;
+
+    const row = document.createElement('div');
+    row.className = 'bit-row';
+    row.style.flexWrap = 'wrap';
+
+    let bitIdx = 0;
+    ip.forEach((octet, oi) => {
+      if (oi > 0) {
+        const sep = document.createElement('div');
+        sep.className = 'bit-cell sep';
+        row.appendChild(sep);
+      }
+      for (let b = 7; b >= 0; b--) {
+        const bit = (octet >> b) & 1;
+        const isNet = bitIdx < prefix;
+        const c = document.createElement('div');
+        c.className = 'bit-cell ' + (isNet ? 'net' : 'host');
+        c.textContent = bit;
+        row.appendChild(c);
+        bitIdx++;
+      }
+    });
+    el.appendChild(row);
+
+    const legRow = document.createElement('div');
+    legRow.style.cssText = 'display:flex;gap:16px;margin-top:8px;';
+    legRow.innerHTML =
+      '<span style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--accent);font-weight:700;">' +
+        '<span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:rgba(26,110,245,0.18);border:1px solid rgba(26,110,245,0.3);"></span>' +
+        'Network portion (24 bits)' +
+      '</span>' +
+      '<span style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--green);font-weight:700;">' +
+        '<span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--green-bg);border:1px solid var(--green-border);"></span>' +
+        'Host portion (8 bits)' +
+      '</span>';
+    el.appendChild(legRow);
+  }
+
+  // Interactive IP builder
+  function updateIpBuilder() {
+    const vals = [0,1,2,3].map(i => {
+      const inp = document.getElementById('ibi' + i);
+      const n = parseInt(inp.value);
+      const valid = !isNaN(n) && n >= 0 && n <= 255 && inp.value.trim() !== '';
+      inp.classList.toggle('invalid', !valid);
+      return valid ? n : null;
+    });
+
+    const display = document.getElementById('ibb-display');
+    const decLine = document.getElementById('ibb-decimal');
+    display.innerHTML = '';
+    decLine.innerHTML = '';
+
+    vals.forEach((octet, oi) => {
+      if (oi > 0) {
+        const sep = document.createElement('div');
+        sep.className = 'ibb-sep';
+        display.appendChild(sep);
+      }
+      const group = document.createElement('div');
+      group.className = 'ibb-group';
+      for (let b = 7; b >= 0; b--) {
+        const bit = (octet !== null) ? ((octet >> b) & 1) : null;
+        const c = document.createElement('div');
+        c.className = 'ibb-bit ' + (bit === 1 ? 'on' : 'off');
+        c.textContent = bit !== null ? bit : '?';
+        group.appendChild(c);
+      }
+      display.appendChild(group);
+    });
+
+    const allValid = vals.every(v => v !== null);
+    if (allValid) {
+      const binStr = vals.map(v => v.toString(2).padStart(8, '0')).join('.');
+      const int32 = ((vals[0] << 24) | (vals[1] << 16) | (vals[2] << 8) | vals[3]) >>> 0;
+      decLine.innerHTML =
+        'Binary: <span>' + binStr + '</span> &nbsp;&nbsp;&nbsp; 32-bit integer: <span>' + int32.toLocaleString() + '</span>';
+    }
+  }
+
+  function initTheory() {
+    renderBitWeights();
+    renderFullIpDiagram();
+    renderNetHostDiagram();
+    updateIpBuilder();
+
+    // Attach event listeners for theory cards
+    document.getElementById('tc1-header').addEventListener('click', () => toggleCard('tc1'));
+    document.getElementById('tc2-header').addEventListener('click', () => toggleCard('tc2'));
+    document.getElementById('tc3-header').addEventListener('click', () => toggleCard('tc3'));
+    document.getElementById('tc4-header').addEventListener('click', () => toggleCard('tc4'));
+    document.getElementById('tc5-header').addEventListener('click', () => toggleCard('tc5'));
+    document.getElementById('tc6-header').addEventListener('click', () => toggleCard('tc6'));
+  }
+
+  initTheory();
 </script>
 
 </body>
